@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>STUDIO HERE — 링크</title>
+<meta name="description" content="STUDIO HERE — 브랜드·웹·UI/UX·편집 디자인 스튜디오. 공식 홈페이지, 스마트스토어, 외주 문의, 디자인 블로그를 한 곳에.">
+<link rel="canonical" href="https://megaweb83.github.io/studiohere-links/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="STUDIO HERE — 링크">
+<meta property="og:description" content="브랜드 · 웹 · UI/UX · 편집 디자인 스튜디오 STUDIO HERE">
+<meta property="og:url" content="https://megaweb83.github.io/studiohere-links/">
+<meta property="og:image" content="https://megaweb83.github.io/studiohere-links/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/logo-icon.png">
+<link rel="apple-touch-icon" href="assets/img/logo-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* STUDIO HERE — link hub
+   palette: ink #060608 / surface #101014 / accent #FFD60A (무채색 + 노랑 한 점) */
+:root{
+  --ink:#060608;
+  --ink-2:#0C0C0F;
+  --surface:#111114;
+  --surface-2:#16161A;
+  --ivory:#FFFFFF;
+  --muted:#A1A1AA;
+  --muted-2:#71717A;
+  --line:rgba(255,255,255,.10);
+  --line-2:rgba(255,255,255,.06);
+  --accent:#FFD60A;
+  --kr:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  min-height:100%;
+  background:var(--ink);
+  color:var(--ivory);
+  font-family:var(--kr);
+  font-size:16px;
+  line-height:1.6;
+  letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background:
+    radial-gradient(120% 52% at 50% -8%, rgba(255,214,10,.11), rgba(255,214,10,0) 62%),
+    radial-gradient(90% 40% at 50% 108%, rgba(255,255,255,.05), rgba(255,255,255,0) 70%);
+}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;border:0}
+h1,h2,p{margin:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+.hub{
+  position:relative;
+  width:100%;
+  max-width:430px;
+  margin:0 auto;
+  padding:56px 20px calc(40px + env(safe-area-inset-bottom));
+}
+
+/* ---------- profile ---------- */
+.profile{text-align:center}
+.avatar{
+  position:relative;
+  width:112px;height:112px;
+  margin:0 auto 20px;
+}
+.avatar-frame{
+  display:grid;place-items:center;
+  width:100%;height:100%;
+  border-radius:26px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 12px 32px rgba(0,0,0,.55), 0 0 0 6px rgba(255,255,255,.03);
+  background:
+    radial-gradient(120% 120% at 50% 0%, #14141A 0%, #060608 62%);
+}
+.avatar-frame img{width:63%;height:auto;object-fit:contain}
+.avatar-badge{
+  position:absolute;
+  right:-10px;bottom:-10px;
+  display:block;
+  width:42px;height:42px;
+  border-radius:50%;
+  overflow:hidden;
+  border:2px solid var(--ink);
+  background:var(--ink);
+  box-shadow:0 0 0 1.5px rgba(255,214,10,.9), 0 10px 22px rgba(0,0,0,.65);
+}
+.avatar-badge img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* ---------- mascot note ---------- */
+.note{
+  display:flex;align-items:center;gap:12px;
+  margin-top:14px;
+  padding:12px 16px 12px 10px;
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));
+  border:1px solid var(--line-2);
+  border-radius:16px;
+}
+.note-img{flex:0 0 auto;width:86px;height:86px;margin:-4px 0}
+.note-body{min-width:0}
+.note-label{
+  margin:0;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.16em;
+  color:var(--accent);
+}
+.note-text{
+  margin-top:6px;
+  font-size:12px;
+  line-height:1.72;
+  letter-spacing:-.005em;
+  color:var(--muted);
+}
+.profile .name{
+  font-size:19px;
+  font-weight:600;
+  letter-spacing:.30em;
+  text-indent:.30em;
+  color:var(--ivory);
+}
+.handle{
+  margin-top:7px;
+  font-size:12.5px;
+  letter-spacing:.02em;
+  color:var(--accent);
+}
+.tagline{
+  margin:14px auto 0;
+  max-width:300px;
+  font-size:13.5px;
+  line-height:1.75;
+  color:var(--muted);
+}
+
+/* ---------- links ---------- */
+.links{display:flex;flex-direction:column;gap:10px;margin-top:30px}
+.btn{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:15px 18px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:15px;
+  transition:transform .35s var(--ease),border-color .35s var(--ease),background .35s var(--ease);
+}
+.btn:hover,.btn:active{transform:translateY(-1px);border-color:rgba(255,214,10,.42);background:var(--surface-2)}
+.btn .label{display:block;font-size:14.5px;font-weight:600;letter-spacing:-.01em}
+.btn .sub{display:block;margin-top:3px;font-size:12px;font-weight:400;color:var(--muted-2);letter-spacing:0}
+.btn .arrow{flex:0 0 auto;font-size:15px;color:var(--muted-2);transition:transform .35s var(--ease),color .35s var(--ease)}
+.btn:hover .arrow{transform:translateX(3px);color:var(--accent)}
+.btn.primary{
+  background:var(--accent);
+  border-color:transparent;
+  color:#060608;
+  box-shadow:0 10px 26px rgba(255,214,10,.18);
+}
+.btn.primary .sub{color:rgba(6,6,8,.62)}
+.btn.primary .arrow{color:rgba(6,6,8,.55)}
+.btn.primary:hover{background:#FFDF33;border-color:transparent}
+
+/* ---------- affiliate ---------- */
+.shop{margin-top:38px}
+.shop-title{
+  text-align:center;
+  font-size:14px;
+  font-weight:600;
+  letter-spacing:.01em;
+  color:var(--ivory);
+}
+.disclosure{
+  margin:11px auto 16px;
+  max-width:360px;
+  text-align:center;
+  font-size:11px;
+  line-height:1.7;
+  color:var(--muted-2);
+  letter-spacing:0;
+}
+.product{
+  display:flex;align-items:center;gap:12px;
+  padding:13px 16px;
+  margin-bottom:8px;
+  background:var(--surface);
+  border:1px solid var(--line-2);
+  border-radius:14px;
+  transition:transform .35s var(--ease),border-color .35s var(--ease),background .35s var(--ease);
+}
+.product:hover,.product:active{transform:translateY(-1px);border-color:rgba(255,214,10,.32);background:var(--surface-2)}
+.product .dot{
+  flex:0 0 auto;width:30px;height:30px;border-radius:9px;
+  background:rgba(255,214,10,.12);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;
+}
+.product .txt{flex:1 1 auto;min-width:0}
+.product .name{display:block;font-size:13.5px;font-weight:500;line-height:1.45;letter-spacing:-.01em;color:var(--ivory)}
+.product .meta{display:block;margin-top:2px;font-size:11px;color:var(--muted-2)}
+.product .go{flex:0 0 auto;font-size:11px;letter-spacing:.04em;color:var(--accent);opacity:.9}
+
+/* ---------- footer ---------- */
+.sns{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  margin-top:40px;
+}
+.sns a{
+  width:44px;height:44px;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:50%;
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--muted);
+  transition:color .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease);
+}
+.sns a:hover{color:var(--accent);border-color:rgba(255,214,10,.42);transform:translateY(-2px)}
+.sns svg{width:19px;height:19px;fill:currentColor}
+.copy{
+  margin-top:24px;
+  text-align:center;
+  font-size:10.5px;
+  letter-spacing:.14em;
+  color:#4A4A52;
+}
+@media (max-width:360px){
+  .hub{padding-left:16px;padding-right:16px}
+  .name{font-size:17px;letter-spacing:.24em;text-indent:.24em}
+  .avatar{width:100px;height:100px}
+  .avatar-badge{width:38px;height:38px;right:-9px;bottom:-9px}
+  .note-img{width:74px;height:74px}
+  .note-text{font-size:11.5px}
+}
+</style>
+</head>
+<body>
+<main class="hub">
+
+  <header class="profile">
+    <div class="avatar">
+      <span class="avatar-frame">
+        <img src="assets/img/logo-mark-only.png" alt="STUDIO HERE 로고" width="70" height="43">
+      </span>
+      <span class="avatar-badge" aria-hidden="true">
+        <img src="assets/img/blnyang-avatar.png" alt="" width="42" height="42">
+      </span>
+    </div>
+    <h1 class="name">STUDIO HERE</h1>
+    <p class="handle">@studiohere.official</p>
+    <p class="tagline">브랜드 · 웹 · UI/UX · 편집 디자인 스튜디오<br>기획부터 디자인·퍼블리싱까지 한 팀으로</p>
+  </header>
+
+  <nav class="links" aria-label="주요 링크">
+    <a class="btn primary" href="https://studio-here.web.app/">
+      <span>
+        <span class="label">공식 홈페이지 · 프로젝트 문의</span>
+        <span class="sub">포트폴리오와 상담 폼</span>
+      </span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="btn" href="https://smartstore.naver.com/studio-here">
+      <span>
+        <span class="label">네이버 스마트스토어</span>
+        <span class="sub">디지털 템플릿 · 굿즈</span>
+      </span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="btn" href="https://www.soomgo.com/profile/users/3317482">
+      <span>
+        <span class="label">숨고 · 외주 의뢰</span>
+        <span class="sub">상세페이지 · 브랜딩 · 편집 디자인</span>
+      </span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="btn" href="https://blog.naver.com/junwoo22222">
+      <span>
+        <span class="label">디자인 블로그</span>
+        <span class="sub">작업 노트 · 디자이너 도구 이야기</span>
+      </span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+  </nav>
+
+  <section class="note" aria-labelledby="note-title">
+    <img class="note-img" src="assets/img/blnyang-hooray.png" alt="" width="86" height="86" loading="lazy" decoding="async">
+    <div class="note-body">
+      <h2 class="note-label" id="note-title">블냥이 한마디</h2>
+      <p class="note-text">포트폴리오·견적·일정은 공식 홈페이지 문의 폼에서 한 번에 정리해 답장드려요. 영업일 24시간 안에요.</p>
+    </div>
+  </section>
+
+  <section class="shop" aria-labelledby="shop-title">
+    <h2 class="shop-title" id="shop-title">✨ STUDIO HERE 추천템! 쿠팡 파트너스 ✨</h2>
+    <p class="disclosure">이 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+
+    <a class="product" href="https://link.coupang.com/a/iHLcijmvRs">
+      <span class="dot" aria-hidden="true">🖥️</span>
+      <span class="txt">
+        <span class="name">카멜 싱글 모니터암 CA1N</span>
+        <span class="meta">데스크테리어 · 작업대 정리</span>
+      </span>
+      <span class="go">보기</span>
+    </a>
+    <a class="product" href="https://link.coupang.com/a/jkAzF25hdY">
+      <span class="dot" aria-hidden="true">💾</span>
+      <span class="txt">
+        <span class="name">외장 SSD</span>
+        <span class="meta">PSD·이미지 대용량 백업</span>
+      </span>
+      <span class="go">보기</span>
+    </a>
+    <a class="product" href="https://link.coupang.com/a/jkAFxSjaBE">
+      <span class="dot" aria-hidden="true">🔌</span>
+      <span class="txt">
+        <span class="name">C타입 멀티허브</span>
+        <span class="meta">작업 포트 확장 · 발열 체크</span>
+      </span>
+      <span class="go">보기</span>
+    </a>
+    <a class="product" href="https://link.coupang.com/a/jfA9LUZiLc">
+      <span class="dot" aria-hidden="true">🖱️</span>
+      <span class="txt">
+        <span class="name">로지텍 리프트 버티컬 무선 마우스</span>
+        <span class="meta">손목 꺾임 줄이는 57° 세로형</span>
+      </span>
+      <span class="go">보기</span>
+    </a>
+    <a class="product" href="https://link.coupang.com/a/jfBaDL3J92">
+      <span class="dot" aria-hidden="true">🖐️</span>
+      <span class="txt">
+        <span class="name">모락 모쿠 마우스 손목받침대 고급형</span>
+        <span class="meta">낮은 높이 · 미끄럼 방지 바닥</span>
+      </span>
+      <span class="go">보기</span>
+    </a>
+  </section>
+
+  <div class="sns">
+    <a href="https://www.instagram.com/studiohere.official/" aria-label="인스타그램 @studiohere.official">
+      <svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.25.07 1.63.07 4.81s-.01 3.56-.07 4.81c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.25.06-1.63.07-4.85.07s-3.6-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.21 15.56 2.2 15.18 2.2 12s.01-3.56.07-4.81c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.44 2.21 8.82 2.2 12 2.2Zm0 1.8c-3.13 0-3.5.01-4.74.07-1.14.05-1.76.24-2.17.4-.55.21-.94.47-1.35.88-.41.41-.67.8-.88 1.35-.16.41-.35 1.03-.4 2.17-.06 1.24-.07 1.61-.07 4.13s.01 2.89.07 4.13c.05 1.14.24 1.76.4 2.17.21.55.47.94.88 1.35.41.41.8.67 1.35.88.41.16 1.03.35 2.17.4 1.24.06 1.61.07 4.74.07s3.5-.01 4.74-.07c1.14-.05 1.76-.24 2.17-.4.55-.21.94-.47 1.35-.88.41-.41.67-.8.88-1.35.16-.41.35-1.03.4-2.17.06-1.24.07-1.61.07-4.13s-.01-2.89-.07-4.13c-.05-1.14-.24-1.76-.4-2.17a3.6 3.6 0 0 0-.88-1.35 3.6 3.6 0 0 0-1.35-.88c-.41-.16-1.03-.35-2.17-.4C15.5 4.01 15.13 4 12 4Zm0 3.06a4.94 4.94 0 1 1 0 9.88 4.94 4.94 0 0 1 0-9.88Zm0 8.14a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Zm6.29-8.34a1.15 1.15 0 1 1-2.3 0 1.15 1.15 0 0 1 2.3 0Z"/></svg>
+    </a>
+    <a href="mailto:djseo2707@gmail.com" aria-label="이메일 djseo2707@gmail.com">
+      <svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M3.6 5h16.8c.99 0 1.8.81 1.8 1.8v10.4c0 .99-.81 1.8-1.8 1.8H3.6c-.99 0-1.8-.81-1.8-1.8V6.8C1.8 5.81 2.61 5 3.6 5Zm.55 1.9 7.1 5.2c.44.32 1.06.32 1.5 0l7.1-5.2H4.15Zm16.05 1.63-6.4 4.69c-.9.66-2.11.66-3.01 0l-6.4-4.69v8.87c0 .05.04.09.09.09h15.63c.05 0 .09-.04.09-.09V8.53Z"/></svg>
+    </a>
+  </div>
+
+  <p class="copy">© 2026 STUDIO HERE</p>
+</main>
+</body>
+</html>
