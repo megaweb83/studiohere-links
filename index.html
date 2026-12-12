@@ -211,6 +211,19 @@ h1,h2,p{margin:0}
 .product .name{display:block;font-size:13.5px;font-weight:500;line-height:1.45;letter-spacing:-.01em;color:var(--ivory)}
 .product .meta{display:block;margin-top:2px;font-size:11px;color:var(--muted-2)}
 .product .go{flex:0 0 auto;font-size:11px;letter-spacing:.04em;color:var(--accent);opacity:.9}
+/* 전체보기(페이징) 버튼 */
+.all-items{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin:0 0 12px;padding:14px 16px;
+  background:linear-gradient(180deg,rgba(255,214,10,.14),rgba(255,214,10,.05));
+  border:1px solid rgba(255,214,10,.42);
+  border-radius:14px;
+  transition:transform .35s var(--ease),border-color .35s var(--ease),background .35s var(--ease);
+}
+.all-items:hover,.all-items:active{transform:translateY(-1px);border-color:var(--accent);background:linear-gradient(180deg,rgba(255,214,10,.2),rgba(255,214,10,.07))}
+.all-items .label{display:block;font-size:13.5px;font-weight:700;letter-spacing:-.01em;color:var(--ivory)}
+.all-items .sub{display:block;margin-top:3px;font-size:11px;color:var(--muted-2)}
+.all-items .arrow{flex:0 0 auto;font-size:15px;color:var(--accent)}
 
 /* ---------- footer ---------- */
 .sns{
@@ -306,6 +319,14 @@ h1,h2,p{margin:0}
   <section class="shop" aria-labelledby="shop-title">
     <h2 class="shop-title" id="shop-title">✨ STUDIO HERE 추천템! 쿠팡 파트너스 ✨</h2>
     <p class="disclosure">이 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+
+    <a class="all-items" href="https://megaweb83.github.io/studiohere-links/items/">
+      <span>
+        <span class="label">💼 직장인 추천템 전체보기 (페이징)</span>
+        <span class="sub">매주 금요일 11시 · 5개씩 새로 업데이트</span>
+      </span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
 
     <a class="product" href="https://link.coupang.com/a/iHLcijmvRs">
       <span class="dot" aria-hidden="true">🖥️</span>

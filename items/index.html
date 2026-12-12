@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>STUDIO HERE — 직장인 추천템 전체보기</title>
+<meta name="description" content="디자이너가 매주 고르는 직장인 책상템을 모아둔 페이지. 매주 금요일 인기 아이템 5개씩 새로 담고, 5개씩 페이지로 넘겨 볼 수 있어요. 최대 10페이지(50개)까지 보관합니다.">
+<link rel="canonical" href="https://megaweb83.github.io/studiohere-links/items/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="STUDIO HERE — 직장인 추천템 전체보기">
+<meta property="og:description" content="매주 금요일 11시, 직장인 책상템 5개씩 새로 담아요.">
+<meta property="og:url" content="https://megaweb83.github.io/studiohere-links/items/">
+<meta property="og:image" content="https://megaweb83.github.io/studiohere-links/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="../assets/img/logo-icon.png">
+<link rel="apple-touch-icon" href="../assets/img/logo-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* STUDIO HERE — 직장인 추천템 (페이징 게시판)
+   palette: ink #060608 / surface #111114 / accent #FFD60A */
+:root{
+  --ink:#060608;
+  --ink-2:#0C0C0F;
+  --surface:#111114;
+  --surface-2:#16161A;
+  --ivory:#FFFFFF;
+  --muted:#A1A1AA;
+  --muted-2:#71717A;
+  --muted-3:#52525B;
+  --line:rgba(255,255,255,.10);
+  --line-2:rgba(255,255,255,.06);
+  --accent:#FFD60A;
+  --kr:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --page:430px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  min-height:100%;
+  background:var(--ink);
+  color:var(--ivory);
+  font-family:var(--kr);
+  font-size:16px;
+  line-height:1.6;
+  letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background:
+    radial-gradient(120% 46% at 50% -6%, rgba(255,214,10,.10), rgba(255,214,10,0) 62%),
+    radial-gradient(90% 34% at 50% 106%, rgba(255,255,255,.04), rgba(255,255,255,0) 70%);
+}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;border:0}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+.wrap{
+  position:relative;
+  width:100%;
+  max-width:var(--page);
+  margin:0 auto;
+  padding:0 18px calc(40px + env(safe-area-inset-bottom));
+}
+
+/* ── header ── */
+.top{
+  position:sticky;top:0;z-index:20;
+  margin:0 -18px;padding:9px 18px 8px;
+  background:rgba(6,6,8,.84);
+  backdrop-filter:saturate(140%) blur(12px);
+  -webkit-backdrop-filter:saturate(140%) blur(12px);
+  border-bottom:1px solid var(--line-2);
+}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.brand-mark{
+  flex:0 0 30px;width:30px;height:30px;border-radius:9px;
+  border:1px solid rgba(255,255,255,.14);
+  background:radial-gradient(120% 120% at 50% 0%, #17171C 0%, #060608 70%);
+  display:grid;place-items:center;overflow:hidden;
+}
+.brand-mark img{width:70%;height:auto}
+.brand-name{font-size:13.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.brand-name span{color:var(--muted-2);font-weight:500;font-size:11.5px;margin-left:5px}
+.back{
+  flex:0 0 auto;font-size:11.5px;font-weight:600;color:var(--muted);
+  border:1px solid var(--line);background:var(--surface);
+  padding:6px 11px;border-radius:999px;
+  transition:border-color .3s var(--ease),color .3s var(--ease);
+}
+.back:hover{border-color:rgba(255,214,10,.4);color:var(--accent)}
+
+/* ── hero ── */
+.hero{padding:26px 2px 0}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:10px;font-weight:700;letter-spacing:.16em;color:var(--accent);
+}
+.hero h1{
+  margin:10px 0 8px;
+  font-size:23px;line-height:1.34;font-weight:800;letter-spacing:-.035em;
+}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{font-size:12.8px;line-height:1.72;color:var(--muted)}
+.badge-line{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.mini-badge{
+  font-size:10.5px;font-weight:600;color:#E9E9ED;
+  background:rgba(255,255,255,.055);
+  border:1px solid var(--line);
+  border-radius:999px;padding:4px 9px;
+}
+.mini-badge.hot{color:#060608;background:var(--accent);border-color:transparent;font-weight:700}
+
+/* ── disclosure ── */
+.disclosure{
+  margin:16px 0 0;padding:11px 13px;border-radius:12px;
+  background:rgba(255,255,255,.03);
+  border:1px dashed rgba(255,255,255,.14);
+  font-size:10.8px;line-height:1.65;color:var(--muted-2);
+}
+
+/* ── meta ── */
+.meta{display:flex;align-items:baseline;justify-content:space-between;margin:26px 2px 11px}
+.meta h2{font-size:13px;font-weight:700;letter-spacing:-.02em}
+.meta .count{font-size:11.5px;font-weight:500;color:var(--muted-2)}
+.meta .count b{color:var(--ivory);font-weight:700}
+
+/* ── cards ── */
+.list{display:flex;flex-direction:column;gap:10px;list-style:none;margin:0;padding:0}
+.card{
+  position:relative;display:flex;gap:13px;align-items:flex-start;
+  padding:13px;border-radius:16px;
+  background:var(--surface);
+  border:1px solid var(--line-2);
+  transition:border-color .35s var(--ease),background .35s var(--ease),transform .35s var(--ease);
+  animation:rise .34s var(--ease) both;
+}
+.card:nth-child(2){animation-delay:.04s}
+.card:nth-child(3){animation-delay:.08s}
+.card:nth-child(4){animation-delay:.12s}
+.card:nth-child(5){animation-delay:.16s}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.card{animation:none}}
+.card:hover,.card:active{border-color:rgba(255,214,10,.34);background:var(--surface-2)}
+
+.thumb{
+  position:relative;flex:0 0 74px;width:74px;height:80px;border-radius:13px;overflow:hidden;
+  display:grid;place-items:center;
+  font-size:30px;line-height:1;
+  background:radial-gradient(120% 120% at 50% 0%, #1C1C22 0%, #0B0B0E 78%);
+  border:1px solid rgba(255,255,255,.08);
+}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.rank{
+  position:absolute;left:0;top:0;
+  min-width:21px;height:19px;padding:0 5px;
+  border-radius:0 0 9px 0;
+  background:var(--accent);color:#060608;
+  font-size:10px;font-weight:800;letter-spacing:0;
+  display:flex;align-items:center;justify-content:center;
+}
+.body{flex:1 1 auto;min-width:0;padding-top:1px}
+.tagrow{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:5px}
+.tag{
+  font-size:9.5px;font-weight:700;letter-spacing:-.01em;
+  color:#060608;background:var(--accent);
+  border-radius:5px;padding:2.5px 6px;
+}
+.tag.new{background:var(--ivory);color:#060608}
+.tag.sub{background:rgba(255,255,255,.07);color:var(--muted);font-weight:600}
+.date{font-size:10px;color:var(--muted-3);font-weight:500}
+.title{
+  font-size:14px;line-height:1.4;font-weight:700;letter-spacing:-.025em;color:var(--ivory);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.desc{
+  margin:5px 0 0;font-size:11.5px;line-height:1.6;color:var(--muted);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.footrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.price{display:flex;align-items:baseline;gap:5px;min-width:0;flex-wrap:wrap}
+.price .now{font-size:14px;font-weight:800;letter-spacing:-.03em;color:var(--ivory)}
+.price .off{font-size:10.5px;font-weight:700;color:var(--accent)}
+.price .was{font-size:10px;color:var(--muted-3);text-decoration:line-through}
+.price .ask{font-size:11px;font-weight:500;color:var(--muted-2)}
+.cta{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;
+  font-size:11.5px;font-weight:700;letter-spacing:-.02em;
+  color:#060608;background:var(--accent);
+  border-radius:9px;padding:7px 10px;
+  transition:background .3s var(--ease),transform .2s var(--ease);
+}
+.cta:hover{background:#FFDF33}
+.cta:active{transform:translateY(1px)}
+.cta.pending{background:rgba(255,255,255,.07);color:var(--muted-3);cursor:default}
+.cta svg{width:10px;height:10px}
+
+/* ── pager ── */
+.pager{display:flex;align-items:center;justify-content:center;gap:6px;margin:24px 0 8px;flex-wrap:wrap}
+.pg{
+  min-width:36px;height:36px;padding:0 10px;border-radius:11px;
+  border:1px solid var(--line);background:var(--surface);color:var(--muted);
+  font-family:var(--kr);font-size:13px;font-weight:700;letter-spacing:-.02em;
+  display:inline-flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease);
+}
+.pg:hover{border-color:rgba(255,214,10,.38);color:var(--ivory)}
+.pg:active{transform:scale(.97)}
+.pg[aria-current="page"]{background:var(--accent);border-color:transparent;color:#060608}
+.pg.nav{font-size:12px}
+.pg[disabled]{opacity:.28;cursor:default}
+.pg[disabled]:hover{border-color:var(--line);color:var(--muted)}
+.pager-info{margin:0;text-align:center;font-size:10.5px;color:var(--muted-3);font-weight:500}
+
+/* ── bottom ── */
+.bottom-note{
+  margin:22px 0 0;padding:14px 15px;border-radius:14px;
+  background:rgba(255,255,255,.03);
+  border:1px solid var(--line-2);
+}
+.bottom-note p{font-size:10.8px;line-height:1.7;color:var(--muted-2)}
+.bottom-note p + p{margin-top:7px}
+.bottom-note b{color:var(--muted);font-weight:600}
+.sns{display:flex;align-items:center;justify-content:center;gap:10px;margin:20px 0 0;font-size:11px;color:var(--muted-2);font-weight:500}
+.sns a{color:var(--muted);font-weight:700;border-bottom:1px solid rgba(255,255,255,.18);padding-bottom:1px}
+.sns a:hover{color:var(--accent);border-color:rgba(255,214,10,.5)}
+.copyright{margin:16px 0 0;text-align:center;font-size:10px;letter-spacing:.14em;color:#3F3F46}
+@media (max-width:360px){
+  .wrap{padding-left:15px;padding-right:15px}
+  .top{margin-left:-15px;margin-right:-15px;padding-left:15px;padding-right:15px}
+  .hero h1{font-size:21px}
+  .thumb{flex:0 0 66px;width:66px;height:72px;font-size:27px}
+  .price .was{display:none}
+  .cta{font-size:11px;padding:7px 8px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="top-row">
+      <div class="brand">
+        <span class="brand-mark"><img src="../assets/img/logo-mark-only.png" alt="" width="21" height="13"></span>
+        <div class="brand-name">직장인 추천템 <span>전체보기</span></div>
+      </div>
+      <a class="back" href="https://megaweb83.github.io/studiohere-links/">← STUDIO HERE</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow">STUDIO HERE · DESK PICKS</p>
+    <h1>디자이너가 <em>직접 골라 쓰는</em><br>직장인 책상템만 모았어요</h1>
+    <p>매주 금요일 11시, 인기 아이템 5개씩 새로 담아요.<br>한 페이지에 5개씩, 아래 버튼으로 쿠팡에서 바로 확인하실 수 있어요.</p>
+    <div class="badge-line">
+      <span class="mini-badge hot">매주 금요일 11시 업데이트</span>
+      <span class="mini-badge">최대 10페이지 · 50개 보관</span>
+      <span class="mini-badge">최신순 정렬</span>
+    </div>
+  </section>
+
+  <p class="disclosure">
+    이 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    상품 가격·배송 조건은 판매처 사정에 따라 달라질 수 있어요.
+  </p>
+
+  <div class="meta">
+    <h2>직장인 추천템</h2>
+    <div class="count" id="countMeta"></div>
+  </div>
+
+  <ul class="list" id="list" aria-live="polite"></ul>
+
+  <nav class="pager" id="pager" aria-label="추천템 페이지 이동"></nav>
+  <p class="pager-info" id="pagerInfo"></p>
+
+  <div class="bottom-note">
+    <p><b>이 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</b></p>
+    <p>매주 금요일 11시에 인기 아이템 5개씩 새로 담아요. 최대 10페이지(50개)까지 보관하고, 새 템이 들어오면 가장 오래된 것부터 정리돼요.</p>
+  </div>
+
+  <div class="sns">
+    <span>인스타그램</span>
+    <a href="https://www.instagram.com/studiohere.official/" target="_blank" rel="noopener">@studiohere.official</a>
+  </div>
+  <p class="copyright">© 2026 STUDIO HERE</p>
+</div>
+
+<script>
+/* ─────────────────────────────────────────────────────────────
+   STUDIO HERE 직장인 추천템 데이터
+   - 새 아이템은 date를 오늘 날짜로 넣으면 최신순으로 1페이지 맨 앞에 옵니다.
+   - 50개를 넘으면 가장 오래된 항목부터 자동으로 정리됩니다(capItems).
+   - coupangUrl 은 쿠팡 파트너스에서 발급한 단축 링크를 넣습니다.
+   ───────────────────────────────────────────────────────────── */
+const FALLBACK_ITEMS = [
+  {
+    id: "sh-2026-12-12-01",
+    date: "2026-12-12",
+    title: "샤오미 LED 컴퓨터 모니터 조명 라이트 바, 블랙, 1개",
+    desc: "모니터 위에 얹는 스크린바. 화면은 덜 비추고 책상·서류만 밝혀서 야근할 때 눈이 편해요.",
+    price: "50,940원", original: "56,800원", discount: "10%",
+    badge: "눈 편한 조명", emoji: "💡",
+    coupangUrl: "https://link.coupang.com/a/jpGNB4bApE", ship: "로켓배송"
+  },
+  {
+    id: "sh-2026-12-12-02",
+    date: "2026-12-12",
+    title: "자바탭 360도 회전 노트북 메탈 쿨링홀 태블릿 거치대, 블랙",
+    desc: "360도 회전 메탈 거치대. 노트북·태블릿을 세워두면 목이 덜 꺾이고 쿨링홀 덕에 발열도 덜해요.",
+    price: "18,800원", original: "64,000원", discount: "70%",
+    badge: "거북목 방지", emoji: "💻",
+    coupangUrl: "https://link.coupang.com/a/jpGP7K0cNg", ship: "로켓배송"
+  },
+  {
+    id: "sh-2026-12-12-03",
+    date: "2026-12-12",
+    title: "지클릭커 저소음 유무선 블루투스 기계식 키보드 SPK100, 레트로 레드, 저소음 적축",
+    desc: "저소음 적축이라 사무실에서 타건 소리 부담이 없어요. 무선 + 블루투스 3대 전환에 3만원대예요.",
+    price: "32,800원", original: "", discount: "",
+    badge: "사무실 키보드", emoji: "⌨️",
+    coupangUrl: "https://link.coupang.com/a/jpGSatJ7ee", ship: "로켓배송"
+  },
+  {
+    id: "sh-2026-12-12-04",
+    date: "2026-12-12",
+    title: "림아카이브 5mm 펠트 데스크 패드, 블랙",
+    desc: "5mm 펠트라 마우스 소리와 진동을 잡아줘요. 무채색 블랙이라 어떤 데스크 셋업에도 붙습니다.",
+    price: "16,390원", original: "24,200원", discount: "32%",
+    badge: "데스크테리어", emoji: "🟫",
+    coupangUrl: "https://link.coupang.com/a/jpGTSzbbhc", ship: "로켓배송"
+  },
+  {
+    id: "sh-2026-12-12-05",
+    date: "2026-12-12",
+    title: "오아 듀얼미스트 미니 휴대용 초음파 탁상용 무선가습기 oa-hm048, 화이트",
+    desc: "건조한 사무실 책상용. 듀얼미스트에 무선이라 자리 옮겨도 되고, 소음이 낮아 회의 중에도 틀어둘 만해요.",
+    price: "27,800원", original: "43,800원", discount: "36%",
+    badge: "겨울 사무실", emoji: "💧",
+    coupangUrl: "https://link.coupang.com/a/jpGVp54wea", ship: "로켓배송"
+  },
+  {
+    id: "sh-2026-12-05-01",
+    date: "2026-12-05",
+    title: "카멜 싱글 모니터암 CA1N",
+    desc: "모니터를 띄워 책상 위 공간을 비우는 기본 모니터암. 데스크테리어·작업대 정리용이에요.",
+    price: "", original: "", discount: "",
+    badge: "데스크테리어", emoji: "🖥️",
+    coupangUrl: "https://link.coupang.com/a/iHLcijmvRs", ship: ""
+  },
+  {
+    id: "sh-2026-12-05-02",
+    date: "2026-12-05",
+    title: "외장 SSD",
+    desc: "PSD·이미지 대용량 백업용. 작업 파일을 들고 다니며 프로젝트 단위로 넘길 때 씁니다.",
+    price: "", original: "", discount: "",
+    badge: "작업 백업", emoji: "💾",
+    coupangUrl: "https://link.coupang.com/a/jkAzF25hdY", ship: ""
+  },
+  {
+    id: "sh-2026-12-05-03",
+    date: "2026-12-05",
+    title: "C타입 멀티허브",
+    desc: "노트북 작업 포트 확장용. 모니터·SD카드·외장하드를 한 번에 물려 쓰기 좋아요.",
+    price: "", original: "", discount: "",
+    badge: "포트 확장", emoji: "🔌",
+    coupangUrl: "https://link.coupang.com/a/jkAFxSjaBE", ship: ""
+  },
+  {
+    id: "sh-2026-12-05-04",
+    date: "2026-12-05",
+    title: "로지텍 리프트 버티컬 무선 마우스",
+    desc: "손목 꺾임을 줄이는 57° 세로형 마우스. 하루 종일 클릭하는 디자이너·사무직에 잘 맞아요.",
+    price: "", original: "", discount: "",
+    badge: "손목 보호", emoji: "🖱️",
+    coupangUrl: "https://link.coupang.com/a/jfA9LUZiLc", ship: ""
+  },
+  {
+    id: "sh-2026-12-05-05",
+    date: "2026-12-05",
+    title: "모락 모쿠 마우스 손목받침대 고급형",
+    desc: "낮은 높이에 미끄럼 방지 바닥. 리프트 같은 세로형 마우스와 같이 쓰면 손목이 편해요.",
+    price: "", original: "", discount: "",
+    badge: "손목 보호", emoji: "🖐️",
+    coupangUrl: "https://link.coupang.com/a/jfBaDL3J92", ship: ""
+  }
+];
+
+const ITEMS_PER_PAGE = 5;
+const MAX_PAGES = 10;                          /* 보관 상한: 최대 10페이지 */
+const MAX_ITEMS = ITEMS_PER_PAGE * MAX_PAGES;  /* = 50개 */
+const NEW_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
+let items = FALLBACK_ITEMS.slice();
+let currentPage = 1;
+
+/* 최신순 정렬 후 최대 50개(10페이지)까지만 남깁니다. */
+function capItems(list){
+  return list.slice().sort((a, b) => {
+    if (a.date === b.date) return String(a.id).localeCompare(String(b.id));
+    return String(b.date).localeCompare(String(a.date));
+  }).slice(0, MAX_ITEMS);
+}
+items = capItems(items);
+
+/* items.json 이 함께 배포되면 그 내용을 우선 사용합니다. */
+async function loadItems(){
+  try{
+    const res = await fetch("items.json", { cache: "no-store" });
+    if(!res.ok) return;
+    const data = await res.json();
+    if(Array.isArray(data) && data.length) items = capItems(data);
+  }catch(e){ /* file:// 로 열면 fetch가 막히므로 내장 데이터 사용 */ }
+}
+
+const sorted = () => capItems(items);
+
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const fmtDate = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d) ? d.slice(5).replace("-", ".") : "";
+const isFresh = (d) => {
+  const t = new Date(d + "T23:59:59+09:00").getTime();
+  if (Number.isNaN(t)) return false;
+  return Math.abs(Date.now() - t) <= NEW_WINDOW_MS;
+};
+
+function cardHTML(item, rank, latestDate){
+  const hasLink = item.coupangUrl && item.coupangUrl !== "#";
+  const thumb = item.img
+    ? `<img src="${esc(item.img)}" alt="" loading="lazy" onerror="this.parentNode.textContent='${esc(item.emoji || "🛒")}'">`
+    : (item.emoji || "🛒");
+  const priceHTML = item.price
+    ? `<span class="now">${esc(item.price)}</span>
+       ${item.discount ? `<span class="off">${esc(item.discount)}</span>` : ""}
+       ${item.original ? `<span class="was">${esc(item.original)}</span>` : ""}`
+    : `<span class="ask">쿠팡에서 가격 확인</span>`;
+  const cta = hasLink
+    ? `<a class="cta" href="${esc(item.coupangUrl)}" target="_blank" rel="noopener sponsored">쿠팡에서 보기
+        <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.4M8.5 3.5V7.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>`
+    : `<span class="cta pending" aria-disabled="true">링크 준비 중</span>`;
+  const fresh = isFresh(item.date) && item.date === latestDate;
+  const tags = [
+    fresh ? `<span class="tag new">NEW</span>` : "",
+    item.badge ? `<span class="tag">${esc(item.badge)}</span>` : "",
+    item.ship ? `<span class="tag sub">${esc(item.ship)}</span>` : ""
+  ].join("");
+
+  return `<li class="card">
+    <div class="thumb">${thumb}<span class="rank">${rank}</span></div>
+    <div class="body">
+      <div class="tagrow">${tags}<span class="date">${fmtDate(item.date)} 추가</span></div>
+      <h3 class="title">${esc(item.title)}</h3>
+      <p class="desc">${esc(item.desc)}</p>
+      <div class="footrow">
+        <div class="price">${priceHTML}</div>
+        ${cta}
+      </div>
+    </div>
+  </li>`;
+}
+
+function render(){
+  const all = sorted();
+  const totalPages = Math.max(1, Math.ceil(all.length / ITEMS_PER_PAGE));
+  if (currentPage > totalPages) currentPage = totalPages;
+
+  const start = (currentPage - 1) * ITEMS_PER_PAGE;
+  const pageItems = all.slice(start, start + ITEMS_PER_PAGE);
+
+  document.getElementById("list").innerHTML = pageItems
+    .map((it, i) => cardHTML(it, start + i + 1, all[0].date)).join("");
+
+  document.getElementById("countMeta").innerHTML = `총 <b>${all.length}</b>개 · 최신순`;
+
+  const pager = document.getElementById("pager");
+  const parts = [];
+  parts.push(`<button class="pg nav" data-go="${currentPage - 1}" ${currentPage === 1 ? "disabled" : ""} aria-label="이전 페이지">◀</button>`);
+  for (let p = 1; p <= totalPages; p++){
+    parts.push(`<button class="pg" data-go="${p}" ${p === currentPage ? 'aria-current="page"' : ""} aria-label="${p}페이지">${p}</button>`);
+  }
+  parts.push(`<button class="pg nav" data-go="${currentPage + 1}" ${currentPage === totalPages ? "disabled" : ""} aria-label="다음 페이지">▶</button>`);
+  pager.innerHTML = parts.join("");
+
+  document.getElementById("pagerInfo").textContent =
+    totalPages > 1 ? `${currentPage} / ${totalPages} 페이지 · 한 페이지에 5개 · 최대 10페이지` : `전체 ${all.length}개`;
+
+  pager.querySelectorAll("button[data-go]").forEach(btn => {
+    btn.addEventListener("click", () => go(Number(btn.dataset.go)));
+  });
+}
+
+function go(page){
+  const total = Math.max(1, Math.ceil(sorted().length / ITEMS_PER_PAGE));
+  const next = Math.min(Math.max(1, page), total);
+  if (next === currentPage) return;
+  currentPage = next;
+  render();
+  const meta = document.querySelector(".meta");
+  const y = meta.getBoundingClientRect().top + window.scrollY - 56;
+  window.scrollTo({ top: y, behavior: "smooth" });
+  history.replaceState(null, "", next === 1 ? location.pathname : `#page-${next}`);
+}
+
+(async () => {
+  await loadItems();
+  const hash = /#page-(\d+)/.exec(location.hash);
+  if (hash) currentPage = Number(hash[1]);
+  render();
+})();
+</script>
+</body>
+</html>
